@@ -76,8 +76,6 @@ export default function PaymentClient({ paymentId }: { paymentId: string }) {
             <PaymentLoadingSkeleton />
           ) : loadError || !data ? (
             <PaymentLoadError message={loadError || "Falha ao carregar pagamento"} onRetry={() => window.location.reload()} />
-          ) : isExpired ? (
-            <p role="status">Tempo esgotado. Consultando a confirmação final da Wallet…</p>
           ) : (
             <QrInstructions imgSrc={imgSrc} qrText={data.qr_code_text} />
           )}
