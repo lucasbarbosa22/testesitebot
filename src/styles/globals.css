@@ -241,3 +241,5 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+img[src*="bs_21.gif"] { border-radius: 24%; object-fit: cover; flex-shrink: 0; }

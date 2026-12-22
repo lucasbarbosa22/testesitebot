@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   icons: {
-    icon: "/brand.svg",
+    icon: "/bs_21.gif",
   },
   openGraph: {
     title: siteConfig.name,

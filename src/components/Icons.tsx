@@ -9,7 +9,7 @@ export const Logo: React.FC<IconSvgProps> = ({
   height,
   ...props
 }) => (
-  <img src="/brand.svg" alt="Logo" width={size} height={height} />
+  <img src="/bs_21.gif" alt="Logo" width={size} height={height} />
 );
 
 export const DiscordIcon: React.FC<IconSvgProps> = ({

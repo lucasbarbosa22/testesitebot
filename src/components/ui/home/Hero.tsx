@@ -34,7 +34,7 @@ export function Hero() {
       </div>
       <div className="bs-demo" aria-label="Exemplo de uma venda automática">
         <div className="flex items-center gap-3">
-          <img src="/brand.svg" width="38" height="38" alt="" />
+          <img src="/bs_21.gif" width="38" height="38" alt="" />
           <div>
             <strong>Bot Solutions</strong>
             <div className="text-xs text-white/55">Exemplo de automação</div>

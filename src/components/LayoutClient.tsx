@@ -16,7 +16,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
       <main
         className={clsx(
           "flex-grow",
-          !hideLayout && "container mx-auto max-w-7xl px-6 mb-10 mt-24"
+          !hideLayout && "container mx-auto max-w-7xl px-6 mb-10", !hideLayout && (pathname?.startsWith("/dashboard") ? "mt-6" : "mt-24")
         )}
       >
         {children}

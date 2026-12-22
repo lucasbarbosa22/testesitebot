@@ -415,7 +415,7 @@ export function Preview() {
                 >
                   {/* bot avatar */}
                   <img
-                    src="/brand.svg"
+                    src="/bs_21.gif"
                     className="w-8 h-8 md:w-9 md:h-9 rounded-full flex-shrink-0"
                     alt="Bot Solutions"
                   />

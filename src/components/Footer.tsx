@@ -26,14 +26,13 @@ export const Footer = () => (
       {/* Logo + info + redes */}
       <div className="flex flex-col gap-2 shrink-0">
         <Link href="/" className="flex flex-row gap-2 items-center select-none w-fit">
-          <Image src="/brand.svg" alt="Logo" height={40} width={40} />
+          <Image src="/bs_21.gif" alt="Logo" height={40} width={40} />
           <div className="flex flex-col leading-tight">
             <span className="text-foreground/90 font-normal font-sans text-[13px]" style={{fontSize:17,fontWeight:750,letterSpacing:"-.055em"}}>Bot <span className="text-primary">Solutions</span></span>
           </div>
         </Link>
         <div className="flex flex-col">
-          <p className="text-foreground/60 text-[12px]">© 2025 Todos os direitos reservados</p>
-          <p className="text-foreground/60 text-[12px]">CNPJ: {siteConfig.cnpj}</p>
+          <p className="text-foreground/60 text-[12px]">© {new Date().getFullYear()} Todos os direitos reservados</p>
         </div>
         <div className="flex flex-row gap-2">
           <Link href="/socials/discord" className="flex items-center select-none w-fit">

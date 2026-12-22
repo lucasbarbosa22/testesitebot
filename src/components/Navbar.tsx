@@ -37,9 +37,10 @@ export const Navbar = ({
     <HeroUINavbar
       maxWidth="full"
       className={clsx(
-        "fixed z-50 border border-foreground/10 bg-background/70 backdrop-blur-md supports-[backdrop-filter]:bg-background/75",
+        pathname?.startsWith("/dashboard") ? "!static mx-auto mt-4 w-[calc(100%-2rem)] max-w-7xl" : "fixed",
+        "z-50 border border-foreground/10 bg-background/70 backdrop-blur-md supports-[backdrop-filter]:bg-background/75",
         "shadow-[0_8px_32px_rgba(0,0,0,0.12)] rounded-2xl",
-        className ?? "top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl"
+        !pathname?.startsWith("/dashboard") && (className ?? "top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl")
       )}
       style={style}
       classNames={{

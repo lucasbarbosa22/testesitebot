@@ -455,7 +455,7 @@ function MassUpdateContent() {
       {currentUpdate && (
         <div className="bg-background/50 backdrop-blur-xl border border-foreground/10 rounded-xl p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-bold">Atualização em Andamento</h2>
+            <h2 className="text-xl font-bold">Atualização em massa</h2>
             <div className="flex items-center gap-2">
               {isRunning && (
                 <RefreshCw className="w-5 h-5 text-primary animate-spin" />
@@ -464,7 +464,7 @@ function MassUpdateContent() {
                 className={`px-3 py-1 rounded-lg text-sm font-medium ${
                   currentUpdate.status === "running"
                     ? "bg-blue-500/10 text-blue-500"
-                    : currentUpdate.status === "completed"
+                    : currentUpdate.status === "completed" && currentUpdate.failed ? "bg-amber-500/10 text-amber-400" : currentUpdate.status === "completed"
                     ? "bg-green-500/10 text-green-500"
                     : "bg-red-500/10 text-red-500"
                 }`}
@@ -472,7 +472,7 @@ function MassUpdateContent() {
                 {currentUpdate.status === "running"
                   ? "Em andamento"
                   : currentUpdate.status === "completed"
-                  ? "Concluído"
+                  ? currentUpdate.failed ? "Concluída com falhas" : "Concluída"
                   : "Erro"}
               </span>
             </div>
@@ -527,7 +527,7 @@ function MassUpdateContent() {
                   <span className="text-foreground/50 text-xs shrink-0">
                     {new Date(log.timestamp).toLocaleTimeString()}
                   </span>
-                  <span className={getLogColor(log.type)}>{log.message}</span>
+                  <span className={getLogColor(log.type)}>{String(log.message ?? "").replace(/\x1b\[[0-9;]*m/g, "")}</span>
                 </div>
               ))
             ) : (
@@ -564,14 +564,14 @@ function MassUpdateContent() {
                     </p>
                     <span
                       className={`text-xs px-2 py-1 rounded ${
-                        update.status === "completed"
+                        update.status === "completed" && update.failed ? "bg-amber-500/10 text-amber-400" : update.status === "completed"
                           ? "bg-green-500/10 text-green-500"
                           : update.status === "running"
                           ? "bg-blue-500/10 text-blue-500"
                           : "bg-red-500/10 text-red-500"
                       }`}
                     >
-                      {update.status}
+                      {update.status === "completed" ? update.failed ? "Com falhas" : "Concluída" : update.status === "running" ? "Em andamento" : "Erro"}
                     </span>
                   </div>
                 </div>
@@ -916,7 +916,7 @@ function SingleCommitContent() {
                     : log.type === "warning" ? <AlertCircle className="w-4 h-4 text-yellow-500 flex-shrink-0" />
                     : <Clock className="w-4 h-4 text-blue-500 flex-shrink-0" />}
                   <span className="text-foreground/50 text-xs shrink-0">{new Date(log.timestamp).toLocaleTimeString()}</span>
-                  <span className={log.type === "success" ? "text-green-400" : log.type === "error" ? "text-red-400" : log.type === "warning" ? "text-yellow-400" : "text-foreground/70"}>{log.message}</span>
+                  <span className={log.type === "success" ? "text-green-400" : log.type === "error" ? "text-red-400" : log.type === "warning" ? "text-yellow-400" : "text-foreground/70"}>{String(log.message ?? "").replace(/\x1b\[[0-9;]*m/g, "")}</span>
                 </div>
               ))}
             </div>
