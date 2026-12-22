@@ -10,11 +10,27 @@ const nextConfig = {
   webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,
-      use: ['@svgr/webpack'],
+      use: ["@svgr/webpack"],
     });
     return config;
   },
 
+  async rewrites() {
+    return [
+      {
+        source:
+          "/:path((?!_next/|favicon|icons|amethys\\.png|builder(?:/|$)).*)",
+        has: [
+          {
+            type: "host",
+            value:
+              "builder\\.(?:amethys\\.solutions|amethysapplications\\.com\\.br|amethysapp\\.vercel\\.app|localhost)",
+          },
+        ],
+        destination: "/builder/:path",
+      },
+    ];
+  },
   async headers() {
     return [
       {
