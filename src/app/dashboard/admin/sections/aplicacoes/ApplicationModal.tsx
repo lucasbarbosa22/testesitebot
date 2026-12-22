@@ -91,6 +91,19 @@ export function ApplicationModal({ application, isOpen, onClose, onAction }: App
 
   const hasAppId = !!application.hosting?.appId;
 
+  const [repairStatus,setRepairStatus]=useState("");
+  const [repairing,setRepairing]=useState(false);
+  const repair = async () => {
+    if (repairing) return;
+    setRepairing(true);
+    try {
+      const {repairBot}=await import("./repair");
+      await repairBot(application,setRepairStatus);
+    } catch(e) {
+      setRepairStatus(e instanceof Error ? e.message : "Falha de conexão. Confira os logs da Discloud.");
+    } finally {setRepairing(false);}
+  };
+
   const downloadConfig = async () => {
     const config = application.botConfig;
     if (!config?.botToken || !config.botID || config.botID !== application.botID) {
@@ -580,11 +593,14 @@ export function ApplicationModal({ application, isOpen, onClose, onAction }: App
                         {application.botConfig?.botToken && application.botConfig.botID === application.botID ? (
                           <>
                             <p className="break-all">ID do bot · {application.botID}</p>
-                            <p className="text-foreground/70">
-                              Para corrigir o erro 401, envie este ZIP como atualização direta na Discloud
-                              apenas para esta aplicação. O arquivo contém uma chave privada.
-                              Confira se BOT_ID e BOT_CONFIG_TOKEN na hospedagem correspondem ao arquivo.
-                            </p>
+                            {/^Epro Vendas\b/i.test(application.name) && (
+                              <div className="space-y-2 rounded-xl border border-primary/25 bg-primary/5 p-4">
+                                <p>Valida a chave da API e atualiza a conexão deste bot na Discloud. A instalação pode reiniciar. Mantenha a janela aberta por até dois minutos para acompanhar os testes.</p>
+                                <Button color="primary" isLoading={repairing} onPress={repair}>Corrigir conexão 401</Button>
+                                <p role="status" className="break-words">{repairStatus}</p>
+                              </div>
+                            )}
+                            <p className="text-foreground/70">Para instalação manual, guarde o ZIP em local privado. Ele contém a chave desta aplicação.</p>
                             <Button color="primary" variant="flat" onPress={downloadConfig}>Baixar config.json em ZIP</Button>
                           </>
                         ) : (
