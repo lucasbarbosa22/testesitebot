@@ -29,12 +29,7 @@ export function Topbar({ onOpenSidebar }: TopbarProps) {
           >
             <Logo size={38} width={38} height={38} />
             <div className="flex flex-col leading-[15px]">
-              <span className="text-foreground/90 font-normal font-sans text-[13px]">
-                Amethys
-              </span>
-              <span className="text-foreground/60 font-normal font-sans text-[12px]">
-                Applications
-              </span>
+              <span className="text-foreground/90 font-normal font-sans text-[13px]" style={{fontSize:17,fontWeight:750,letterSpacing:"-.055em"}}>Bot <span className="text-primary">Solutions</span></span>
             </div>
         </div>
       </div>

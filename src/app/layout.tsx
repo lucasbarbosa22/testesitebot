@@ -11,14 +11,14 @@ import clsx from "clsx";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_URL || "https://amethysapplications.com.br"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_URL || "https://testesitebot.vercel.app"),
   title: {
     default: siteConfig.name,
     template: `%s - ${siteConfig.name}`,
   },
   description: siteConfig.description,
   icons: {
-    icon: "/amethys.png",
+    icon: "/brand.svg",
   },
   openGraph: {
     title: siteConfig.name,
@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/thumbnail.png",
+        url: "/social.png",
         width: 1200,
         height: 630,
-        alt: "Amethys Solutions",
+        alt: "Bot Solutions",
       },
     ],
   },
@@ -38,21 +38,21 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     images: [
-      "/thumbnail.png",
+      "/social.png",
     ],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#5c5ef0" },
-    { media: "(prefers-color-scheme: dark)", color: "#5c5ef0" },
+    { media: "(prefers-color-scheme: light)", color: "#060709" },
+    { media: "(prefers-color-scheme: dark)", color: "#060709" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html suppressHydrationWarning lang="en">
+    <html suppressHydrationWarning lang="pt-BR">
       <head />
       <body className={clsx("min-h-screen text-foreground bg-background font-sans antialiased focus:outline-none", fontSans.variable)}>
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>

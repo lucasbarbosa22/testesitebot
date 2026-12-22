@@ -7,16 +7,16 @@ export default function Reembolso() {
     <LegalLayout
       badge="Reembolso"
       title="Política de Reembolso"
-      subtitle="Estabelece as condições, prazos e procedimentos aplicáveis a solicitações de reembolso pelos Serviços prestados pela Amethys Solutions."
+      subtitle="Estabelece as condições, prazos e procedimentos aplicáveis a solicitações de reembolso pelos Serviços prestados pela Bot Solutions."
       updatedAt="04/08/2025"
     >
 
       <LegalSection number="1." title="Disposições Gerais">
         <LegalClause index="1.1.">
-          Esta Política de Reembolso rege as condições sob as quais a Amethys Solutions poderá restituir, total ou parcialmente, valores pagos pelo Usuário pelos Serviços contratados.
+          Esta Política de Reembolso rege as condições sob as quais a Bot Solutions poderá restituir, total ou parcialmente, valores pagos pelo Usuário pelos Serviços contratados.
         </LegalClause>
         <LegalClause index="1.2.">
-          Ao contratar qualquer Serviço da Amethys Solutions, o Usuário declara ter lido e aceito integralmente esta Política, que faz parte integrante dos Termos de Serviço.
+          Ao contratar qualquer Serviço da Bot Solutions, o Usuário declara ter lido e aceito integralmente esta Política, que faz parte integrante dos Termos de Serviço.
         </LegalClause>
         <LegalClause index="1.3.">
           Salvo disposição expressa em contrário nesta Política, os pagamentos realizados pelo Usuário são não reembolsáveis.
@@ -31,7 +31,7 @@ export default function Reembolso() {
           Para exercer o direito de arrependimento, o Usuário deve:
         </LegalClause>
         <LegalClause index="2.2.a.">
-          Entrar em contato com o suporte da Amethys Solutions pelos canais oficiais dentro do prazo de 7 (sete) dias.
+          Entrar em contato com o suporte da Bot Solutions pelos canais oficiais dentro do prazo de 7 (sete) dias.
         </LegalClause>
         <LegalClause index="2.2.b.">
           Informar o número do pedido ou ID da transação, o motivo do arrependimento e os dados bancários ou chave PIX para devolução.
@@ -46,13 +46,13 @@ export default function Reembolso() {
 
       <LegalSection number="3." title="Reembolso por Falha na Prestação do Serviço">
         <LegalClause index="3.1.">
-          O Usuário poderá solicitar reembolso parcial ou total em casos de falha comprovada e imputável exclusivamente à Amethys Solutions na prestação dos Serviços, observadas as seguintes condições:
+          O Usuário poderá solicitar reembolso parcial ou total em casos de falha comprovada e imputável exclusivamente à Bot Solutions na prestação dos Serviços, observadas as seguintes condições:
         </LegalClause>
         <LegalClause index="3.1.a.">
           Indisponibilidade total e ininterrupta dos Serviços por período superior a 72 (setenta e duas) horas consecutivas, não decorrente de manutenção programada, força maior ou falha de terceiros (ex.: Discord, provedores de hospedagem).
         </LegalClause>
         <LegalClause index="3.1.b.">
-          Cobrança duplicada ou indevida decorrente de erro exclusivo da Amethys Solutions, comprovada mediante apresentação do comprovante de pagamento.
+          Cobrança duplicada ou indevida decorrente de erro exclusivo da Bot Solutions, comprovada mediante apresentação do comprovante de pagamento.
         </LegalClause>
         <LegalClause index="3.2.">
           O valor do reembolso por indisponibilidade será calculado de forma proporcional ao período efetivamente afetado em relação ao ciclo de faturamento mensal.
@@ -94,7 +94,7 @@ export default function Reembolso() {
           Para solicitar reembolso, o Usuário deve seguir o procedimento abaixo:
         </LegalClause>
         <LegalClause index="5.1.a.">
-          <strong>Passo 1:</strong> Acessar o painel de suporte da Amethys Solutions ou entrar em contato pelos canais oficiais (Discord ou e-mail institucional).
+          <strong>Passo 1:</strong> Acessar o painel de suporte da Bot Solutions ou entrar em contato pelos canais oficiais (Discord ou e-mail institucional).
         </LegalClause>
         <LegalClause index="5.1.b.">
           <strong>Passo 2:</strong> Apresentar as seguintes informações: Discord ID, ID da transação ou número do pedido, valor pago, data do pagamento, descrição detalhada do motivo da solicitação e, quando aplicável, evidências que comprovem a falha na prestação do serviço.
@@ -103,7 +103,7 @@ export default function Reembolso() {
           <strong>Passo 3:</strong> Informar a chave PIX ou dados bancários para processamento da restituição.
         </LegalClause>
         <LegalClause index="5.2.">
-          A Amethys Solutions analisará a solicitação em até 5 (cinco) dias úteis e comunicará a decisão fundamentada ao Usuário.
+          A Bot Solutions analisará a solicitação em até 5 (cinco) dias úteis e comunicará a decisão fundamentada ao Usuário.
         </LegalClause>
         <LegalClause index="5.3.">
           Em caso de aprovação, o reembolso será processado em até 10 (dez) dias úteis contados da data de aprovação, por meio de transferência PIX ou pelo mesmo meio de pagamento utilizado na compra.
@@ -118,7 +118,7 @@ export default function Reembolso() {
           Esta Política é regida pela legislação brasileira, especialmente pelo Código de Defesa do Consumidor e demais normas aplicáveis.
         </LegalClause>
         <LegalClause index="6.2.">
-          A Amethys Solutions reserva-se o direito de atualizar esta Política periodicamente. Alterações serão comunicadas pelos canais oficiais.
+          A Bot Solutions reserva-se o direito de atualizar esta Política periodicamente. Alterações serão comunicadas pelos canais oficiais.
         </LegalClause>
       </LegalSection>
 

@@ -786,9 +786,8 @@ export function AplicacoesSection() {
           selectedKeys={planFilter ? new Set([planFilter]) : new Set()}
           onSelectionChange={(keys) => setPlanFilter(Array.from(keys)[0] as string || "")}
         >
-          <SelectItem key="">Todos</SelectItem>
-          {plans.map((plan: any) => (
-            <SelectItem key={plan.id} value={plan.id}>
+          {[{id:"",name:"Todos"},...plans].map((plan) => (
+            <SelectItem key={plan.id}>
               {plan.name}
             </SelectItem>
           ))}

@@ -24,7 +24,7 @@ export function Providers({ children, themeProps }: ProvidersProps) {
 
   return (
     <HeroUIProvider navigate={router.push}>
-      <NextThemesProvider {...themeProps}>
+      <NextThemesProvider {...themeProps} forcedTheme="dark">
         {children}
         <ToastProvider placement="bottom-right" />
       </NextThemesProvider>

@@ -626,7 +626,7 @@ export function ApplicationModal({ application, isOpen, onClose, onAction }: App
                         variant="flat"
                         size="sm"
                         onPress={redeploy.phase === "idle" ? startRedeploy : confirmRedeploy}
-                        isLoading={redeploy.phase === "loading"}
+
                         startContent={<FontAwesomeIcon icon={faRocket} />}
                       >
                         {redeploy.phase === "confirm" ? "Confirmar Redeploy" : "Redeploy"}

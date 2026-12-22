@@ -1,3 +1,3 @@
-export { AdminPayment } from "@/features/billing/types";
+export type { AdminPayment } from "@/features/billing/types";
 
 

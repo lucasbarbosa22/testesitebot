@@ -613,7 +613,7 @@ export function ParceriasSection() {
                         value={form.couponCode}
                         onChange={(e) => setForm((f) => ({ ...f, couponCode: e.target.value.toUpperCase() }))}
                         size="sm"
-                        placeholder="EX: AMETHYS20"
+                        placeholder="EX: BOTS20"
                       />
                       <Input
                         label="Desconto / Benefício"

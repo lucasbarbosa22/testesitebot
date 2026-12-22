@@ -20,15 +20,15 @@ type FlyState = {
   path: string;
 };
 
-const SYSTEM_PROMPT = `Você é o Robozinho da Amethys — assistente virtual da Amethys Solutions.
+const SYSTEM_PROMPT = `Você é o Robozinho da Bot Solutions — assistente virtual da Bot Solutions.
 
-SOBRE A AMETHYS:
+SOBRE A BOT SOLUTIONS:
 - Empresa especializada em bots para Discord
 - 11 módulos: Loja, Tickets, Sorteios, Proteção, Automações, Cloud, Customização, Rendimentos, Configurações, Mensagens e Economia
 
 PLANOS:
-• Amethys Pro: R$ 15/mês | R$ 39,99/trimestre | R$ 119,99/ano
-• Amethys Cloud: R$ 6/mês | R$ 15,99/trimestre | R$ 48,24/ano
+• Bot Solutions Pro: R$ 15/mês | R$ 39,99/trimestre | R$ 119,99/ano
+• Bot Solutions Cloud: R$ 6/mês | R$ 15,99/trimestre | R$ 48,24/ano
 
 REGRAS DE RESPOSTA:
 - Sempre em português brasileiro
@@ -57,7 +57,7 @@ R: "Clica aqui para entrar na sua conta! [NAV:/login]"`;
 
 const NAV_LABELS: Record<string, string> = {
   "/pricing":   "Ver Planos e Preços",
-  "/about":     "Saiba Mais sobre a Amethys",
+  "/about":     "Saiba Mais sobre a Bot Solutions",
   "/modules":   "Explorar os Módulos",
   "/login":     "Fazer Login",
   "/dashboard": "Abrir o Dashboard",
@@ -110,7 +110,7 @@ function RobotSVG({ size = 36 }: { size?: number }) {
 export default function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: "init", role: "assistant", content: "Olá! Sou o Robozinho da Amethys 🤖 Como posso te ajudar hoje?" },
+    { id: "init", role: "assistant", content: "Olá! Sou o Robozinho da Bot Solutions 🤖 Como posso te ajudar hoje?" },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -261,7 +261,7 @@ export default function ChatbotWidget() {
               <iframe
                 ref={robotIframeRef}
                 src="/robot.html"
-                title="Robô 3D Amethys"
+                title="Robô 3D Bot Solutions"
                 scrolling="no"
                 style={{
                   border: "none",
@@ -302,7 +302,7 @@ export default function ChatbotWidget() {
                     <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-green-400 border-2 border-background" />
                   </div>
                   <div>
-                    <p className="text-[13px] font-bold text-white/90 leading-tight drop-shadow-sm">Robozinho Amethys</p>
+                    <p className="text-[13px] font-bold text-white/90 leading-tight drop-shadow-sm">Robozinho Bot Solutions</p>
                     <p className="text-[10px] text-white/40">Assistente Virtual</p>
                   </div>
                 </div>
@@ -372,7 +372,7 @@ export default function ChatbotWidget() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } }}
-                    placeholder="Pergunte sobre a Amethys..."
+                    placeholder="Pergunte sobre a Bot Solutions..."
                     className="flex-1 bg-transparent text-xs text-white/85 outline-none placeholder:text-white/25"
                     disabled={loading}
                     autoComplete="off"
@@ -385,7 +385,7 @@ export default function ChatbotWidget() {
                     <FontAwesomeIcon icon={faPaperPlane} className="text-[11px]" />
                   </button>
                 </div>
-                <p className="text-center text-[9px] text-white/20 mt-1.5 select-none">Powered by Amethys AI</p>
+                <p className="text-center text-[9px] text-white/20 mt-1.5 select-none">Powered by Bot Solutions AI</p>
               </div>
             </div>
           </motion.div>

@@ -65,7 +65,7 @@ const modules: Module[] = [
     title: "Automações",
     description:
       "O coração proativo do bot. Configure boas-vindas, moderação assistida por IA, mensagens automáticas, rastreamento de convites e muito mais — tudo num único painel.",
-    features: ["AmethysAI Chat & Moderador", "Boas-vindas personalizadas", "Invite Tracker", "Mensagens & reações automáticas"],
+    features: ["Bot Solutions AI Chat & Moderador", "Boas-vindas personalizadas", "Invite Tracker", "Mensagens & reações automáticas"],
     color: "from-violet-500/20 to-transparent",
   },
   {

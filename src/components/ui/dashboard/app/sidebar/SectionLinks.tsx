@@ -80,11 +80,11 @@ export function SectionLinks({ onNavigate }: { onNavigate?: () => void }) {
                       );
                     }
 
-                    const isActive = pathname?.startsWith(s.href);
+                    const isActive = pathname === s.href;
                     return (
                       <li key={s.id}>
                         <button
-                          type="button"
+                          type="button" aria-current={isActive ? "page" : undefined}
                           onClick={() => {
                             router.push(s.href);
                             onNavigate?.();
@@ -92,7 +92,7 @@ export function SectionLinks({ onNavigate }: { onNavigate?: () => void }) {
                           className={
                             "w-full text-left rounded-md cursor-pointer px-3 py-2 transition-colors flex items-center gap-2 " +
                             (isActive
-                              ? "bg-foreground/5 text-foreground"
+                              ? "bg-primary/10 text-primary font-semibold ring-1 ring-inset ring-primary/20"
                               : "text-foreground/70 hover:text-foreground hover:bg-foreground/5")
                           }
                         >

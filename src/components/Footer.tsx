@@ -26,10 +26,9 @@ export const Footer = () => (
       {/* Logo + info + redes */}
       <div className="flex flex-col gap-2 shrink-0">
         <Link href="/" className="flex flex-row gap-2 items-center select-none w-fit">
-          <Image src="/amethys.png" alt="Logo" height={40} width={40} />
+          <Image src="/brand.svg" alt="Logo" height={40} width={40} />
           <div className="flex flex-col leading-tight">
-            <span className="text-foreground/90 font-normal font-sans text-[13px]">Amethys</span>
-            <span className="text-foreground/60 font-normal font-sans text-[13px]">Solutions</span>
+            <span className="text-foreground/90 font-normal font-sans text-[13px]" style={{fontSize:17,fontWeight:750,letterSpacing:"-.055em"}}>Bot <span className="text-primary">Solutions</span></span>
           </div>
         </Link>
         <div className="flex flex-col">
@@ -94,8 +93,8 @@ export const Footer = () => (
 
     {/* Marca d'água — overflow-hidden só no wrapper dela */}
     <div className="overflow-hidden w-full pointer-events-none select-none z-0">
-      <p className="text-center text-[22vw] font-black text-foreground opacity-5 leading-none tracking-tighter -mb-[6vw]">
-        Amethys
+      <p className="text-center text-[14vw] whitespace-nowrap font-black text-foreground opacity-5 leading-none tracking-tighter -mb-[3vw]">
+        Bot Solutions
       </p>
     </div>
 

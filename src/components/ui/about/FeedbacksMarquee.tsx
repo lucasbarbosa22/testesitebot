@@ -66,7 +66,7 @@ const FALLBACK: Feedback[] = [
   { id: "2", content: "Sistema de pagamentos perfeito. Pix cai na hora e o bot entrega automático. Recomendo demais!", username: "Maria_Store", avatar: "https://cdn.discordapp.com/embed/avatars/1.png", timestamp: "" },
   { id: "3", content: "Uso há 4 meses, já faturei muito mais do que esperava. A automação de pedidos me economiza horas.", username: "xablau.gg", avatar: "https://cdn.discordapp.com/embed/avatars/2.png", timestamp: "" },
   { id: "4", content: "Melhor bot de loja do Discord sem dúvida. Interface clean, suporte rápido e atualizações frequentes.", username: "pedro_gamer", avatar: "https://cdn.discordapp.com/embed/avatars/3.png", timestamp: "" },
-  { id: "5", content: "Comecei do zero e hoje tenho uma loja estruturada. O Amethys foi essencial nessa jornada.", username: "ana.shop", avatar: "https://cdn.discordapp.com/embed/avatars/4.png", timestamp: "" },
+  { id: "5", content: "Comecei do zero e hoje tenho uma loja estruturada. O Bot Solutions foi essencial nessa jornada.", username: "ana.shop", avatar: "https://cdn.discordapp.com/embed/avatars/4.png", timestamp: "" },
   { id: "6", content: "O sistema de cupons é perfeito pra fidelizar clientes. Vale muito cada centavo investido.", username: "rafael_drops", avatar: "https://cdn.discordapp.com/embed/avatars/5.png", timestamp: "" },
   { id: "7", content: "Configurei em minutos e já tava vendendo. Nunca imaginei que seria tão simples.", username: "thiag0.dev", avatar: "https://cdn.discordapp.com/embed/avatars/0.png", timestamp: "" },
   { id: "8", content: "Suporte incrível e o bot nunca cai. Minha loja funciona 24h sem precisar de mim.", username: "gabi_store", avatar: "https://cdn.discordapp.com/embed/avatars/3.png", timestamp: "" },

@@ -214,7 +214,7 @@ function makeCoverTex(): THREE.CanvasTexture {
   ctx.fillStyle = "#c4b5fd";
   ctx.font = `bold ${Math.round(W*0.092)}px 'Times New Roman', Georgia, serif`;
   // Simula letter-spacing manualmente
-  const title = "AMETHYS";
+  const title = "BOT SOLUTIONS";
   const spacing = W * 0.016;
   const totalW = title.length * (ctx.measureText("M").width + spacing) - spacing;
   let tx = W/2 - totalW/2;
@@ -759,8 +759,9 @@ export function Notebook3D({ modules }: Notebook3DProps) {
     const gutterTex = new THREE.CanvasTexture(gutterCanvas);
     const gutterMesh = new THREE.Mesh(
       gutterGeo,
-      new THREE.MeshBasicMaterial({ map: gutterTex, transparent: true, depthWrite: false, renderOrder: 15 })
+      new THREE.MeshBasicMaterial({ map: gutterTex, transparent: true, depthWrite: false })
     );
+    gutterMesh.renderOrder=15;
     gutterMesh.position.set(0, TY + 0.004, 0);
     gutterMesh.visible = false;
     bookGroup.add(gutterMesh);

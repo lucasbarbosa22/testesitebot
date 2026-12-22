@@ -47,7 +47,7 @@ import { AdminMobileBar } from "@/components/ui/dashboard/admin/AdminMobileBar";
 import { AdminSidebar, AdminSidebarOverlay } from "@/components/ui/dashboard/admin/AdminSidebar";
 
 // 👇 Adicionado "divulgacao" ao union type
-type AdminSection = "discord" | "usuarios" | "cupons" | "aplicacoes" | "planos" | "pagamentos" | "gifts" | "updates" | "parcerias" | "monitor" | "ai-monitor" | "divulgacao" | "avisos" | "services";
+import type { AdminSection } from "@/components/ui/dashboard/admin/AdminSidebar";
 
 function AdminPageContent() {
     const { user, loading } = useRequireAdmin();

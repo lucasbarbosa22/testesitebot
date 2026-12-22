@@ -142,7 +142,7 @@ export default function TranscriptPage() {
             <div className="header-inner">
               <div className="brand">
                 <span className="brand-dot" />
-                <span className="brand-name">Amethys</span>
+                <span className="brand-name">Bot Solutions</span>
                 <span className="brand-sep">/</span>
                 <span className="brand-label">Transcript</span>
               </div>
@@ -251,7 +251,7 @@ export default function TranscriptPage() {
               <div className="disclaimer">
                 <Shield size={12} />
                 <p>
-                  Transcript gerado automaticamente pela Amethys. Removido automaticamente após a expiração.
+                  Transcript gerado automaticamente pela Bot Solutions. Removido automaticamente após a expiração.
                 </p>
               </div>
 

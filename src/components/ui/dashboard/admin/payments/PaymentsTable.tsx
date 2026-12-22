@@ -1,7 +1,7 @@
 "use client";
 
 import { AdminPayment } from "./types";
-import { UserHoverCard } from "@/components/ui/tooltips/UserHoverCard";
+
 
 export function PaymentsTable({ items, loading }: { items: AdminPayment[]; loading: boolean }) {
   return (
@@ -35,9 +35,9 @@ export function PaymentsTable({ items, loading }: { items: AdminPayment[]; loadi
                   <span>{p.coupon?.code || "-"} ({Number(p.coupon?.discountPercent || 0)}%)</span>
                   <span>{new Date(p.createdAt || (p._id ? new Date(parseInt(String(p._id).slice(0,8), 16) * 1000).toISOString() : Date.now())).toLocaleString("pt-BR")}</span>
                   <span className="text-success font-semibold">{p.status}</span>
-                  <UserHoverCard userId={String(p.user?._id || p.userId)} initialUser={p.user || undefined as any}>
+
                     <span className="truncate font-mono cursor-default" title={userName || userIdDisplay}>{userLabel}</span>
-                  </UserHoverCard>
+
                 </div>
               );
             })}

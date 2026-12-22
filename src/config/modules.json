@@ -1,0 +1,191 @@
+{
+  "roles": {
+    "title": "Cargos",
+    "description": "Use os IDs dos cargos do Discord para distribuir funções no servidor.",
+    "doc": "cargos",
+    "fields": [
+      {
+        "key": "cargo_cliente",
+        "label": "Cliente",
+        "initial": null
+      },
+      {
+        "key": "cargo_suporte",
+        "label": "Suporte",
+        "initial": null
+      },
+      {
+        "key": "cargo_verificado",
+        "label": "Verificado",
+        "initial": null
+      },
+      {
+        "key": "cargo_auto_role",
+        "label": "Cargo de entrada",
+        "initial": null
+      }
+    ]
+  },
+  "channels": {
+    "title": "Canais",
+    "description": "Escolha onde o bot envia mensagens usando os IDs dos canais.",
+    "doc": "canais",
+    "fields": [
+      {
+        "key": "canal_de_evento_de_compras",
+        "label": "Compras",
+        "initial": null
+      },
+      {
+        "key": "canal_de_boas_vindas",
+        "label": "Boas-vindas",
+        "initial": null
+      },
+      {
+        "key": "canal_de_logs_de_pedidos",
+        "label": "Registro de pedidos",
+        "initial": null
+      },
+      {
+        "key": "canal_de_feedback",
+        "label": "Avaliações",
+        "initial": null
+      },
+      {
+        "key": "canal_de_logs_do_sistema",
+        "label": "Registro do sistema",
+        "initial": null
+      }
+    ]
+  },
+  "store": {
+    "title": "Loja",
+    "description": "Controle a disponibilidade da loja sem apagar produtos.",
+    "doc": "loja_maintenance",
+    "fields": [
+      {
+        "key": "enabled",
+        "label": "Pausar vendas",
+        "initial": false
+      },
+      {
+        "key": "message",
+        "label": "Mensagem de manutenção",
+        "initial": "Loja em manutenção. Volte em breve."
+      },
+      {
+        "key": "allow_admins",
+        "label": "Permitir acesso aos administradores",
+        "initial": true
+      }
+    ]
+  },
+  "protections": {
+    "title": "Proteções",
+    "description": "Defina os critérios de entrada para reduzir contas falsas.",
+    "doc": "antifake_config",
+    "fields": [
+      {
+        "key": "enabled",
+        "label": "Ativar proteção contra contas falsas",
+        "initial": false
+      },
+      {
+        "key": "min_days",
+        "label": "Idade mínima da conta em dias",
+        "initial": 7,
+        "min": 1,
+        "max": 365
+      },
+      {
+        "key": "block_bots",
+        "label": "Bloquear entrada de bots",
+        "initial": false
+      }
+    ]
+  },
+  "automations": {
+    "title": "Automações",
+    "description": "Configure o canal de boas-vindas na seção Canais. Use {user} para mencionar a pessoa.",
+    "doc": "automations_boas_vindas",
+    "fields": [
+      {
+        "key": "ativado",
+        "label": "Enviar boas-vindas",
+        "initial": false
+      },
+      {
+        "key": "mensagem",
+        "label": "Mensagem",
+        "initial": "Bem-vindo, {user}!"
+      },
+      {
+        "key": "tempo_segundos",
+        "label": "Tempo para apagar em segundos (0 para manter)",
+        "initial": 0,
+        "min": 0,
+        "max": 86400
+      }
+    ]
+  },
+  "cloud": {
+    "title": "Bot Solutions Cloud",
+    "description": "Registro de verificações do módulo Cloud. O serviço de verificação requer configuração própria.",
+    "doc": "cloud_data",
+    "fields": [
+      {
+        "key": "log_channel_id",
+        "label": "Canal de registros",
+        "initial": null
+      }
+    ]
+  },
+  "ticket": {
+    "title": "Tickets",
+    "description": "Direcione os registros dos atendimentos para um canal do Discord.",
+    "doc": "canais",
+    "fields": [
+      {
+        "key": "canal_de_logs_de_tickets",
+        "label": "Canal de registros de tickets",
+        "initial": null
+      }
+    ]
+  },
+  "extensions": {
+    "title": "Extensões",
+    "description": "Controle o monitor de interações do bot.",
+    "doc": "interaction_monitor_config",
+    "fields": [
+      {
+        "key": "enabled",
+        "label": "Monitorar interações",
+        "initial": true
+      }
+    ]
+  },
+  "payments": {
+    "title": "Pagamentos",
+    "description": "Confira quais meios de pagamento estão habilitados. Gerencie credenciais somente no bot.",
+    "doc": "payment_configs",
+    "fields": []
+  },
+  "incomes": {
+    "title": "Rendimentos",
+    "description": "Total dos valores finais registrados nas compras, sem descontar tarifas ou estornos.",
+    "doc": "loja_buys",
+    "fields": []
+  },
+  "giveaway": {
+    "title": "Sorteios",
+    "description": "Consulte os sorteios registrados pelo bot.",
+    "doc": "giveaways",
+    "fields": []
+  },
+  "backup": {
+    "title": "Backup",
+    "description": "Exporte as configurações do painel sem incluir tokens, credenciais ou compras.",
+    "doc": "",
+    "fields": []
+  }
+}

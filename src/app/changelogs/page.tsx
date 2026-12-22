@@ -418,7 +418,7 @@ export default function ChangelogsPage() {
             transition={{ delay: 0.28, duration: 0.5 }}
             className="text-foreground/42 text-sm md:text-base max-w-md leading-relaxed"
           >
-            Novas funções, melhorias e correções do Amethys por versão — sempre atualizadas.
+            Novas funções, melhorias e correções do Bot Solutions por versão — sempre atualizadas.
           </motion.p>
         </motion.div>
 

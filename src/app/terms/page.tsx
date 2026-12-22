@@ -71,10 +71,10 @@ export default function Terms() {
     <div className="max-w-3xl mx-auto">
       {/* Header */}
       <div className="mb-8 space-y-2 text-center">
-        <p className="text-[11px] font-mono text-foreground/40 uppercase tracking-widest">Amethys Solutions</p>
+        <p className="text-[11px] font-mono text-foreground/40 uppercase tracking-widest">Bot Solutions</p>
         <h1 className="text-4xl font-bold tracking-tight">Termos de Serviço</h1>
         <p className="text-foreground/60 text-sm max-w-xl mx-auto leading-relaxed">
-          Estes Termos regem o uso de todos os bots e aplicações da Amethys Solutions. Ao contratar ou utilizar qualquer serviço, você concorda integralmente com as condições descritas.
+          Estes Termos regem o uso de todos os bots e aplicações da Bot Solutions. Ao contratar ou utilizar qualquer serviço, você concorda integralmente com as condições descritas.
         </p>
         <div className="flex items-center justify-center gap-1.5 text-foreground/35 text-[11px] font-mono pt-1">
           <FontAwesomeIcon icon={faCalendar} className="text-[10px]" />
@@ -109,10 +109,10 @@ export default function Terms() {
 
         <Section number="1." title="Objeto e Âmbito dos Serviços">
           <Clause index="1.1.">
-            A Amethys Solutions, pessoa jurídica de direito privado, oferece exclusivamente o aluguel de bots e aplicações digitais prontos para implantação em servidores Discord, doravante denominados "Serviços".
+            A Bot Solutions, pessoa jurídica de direito privado, oferece exclusivamente o aluguel de bots e aplicações digitais prontos para implantação em servidores Discord, doravante denominados "Serviços".
           </Clause>
           <Clause index="1.2.">
-            Estes Termos de Serviço ("Termos") regulam a relação contratual entre a Amethys Solutions ("Fornecedora") e qualquer pessoa física ou jurídica que acesse, contrate ou utilize os Serviços ("Usuário").
+            Estes Termos de Serviço ("Termos") regulam a relação contratual entre a Bot Solutions ("Fornecedora") e qualquer pessoa física ou jurídica que acesse, contrate ou utilize os Serviços ("Usuário").
           </Clause>
           <Clause index="1.3.">
             Ao acessar ou utilizar quaisquer dos Serviços, o Usuário declara ter lido, compreendido e aceitado integralmente estes Termos, assim como todos os documentos a eles vinculados, incluindo a Política de Privacidade, Política de Cookies, Política de Reembolso, DPA e AUP.
@@ -130,19 +130,19 @@ export default function Terms() {
             O Usuário é o único e exclusivo responsável pela guarda, sigilo e integridade de suas credenciais de acesso, respondendo por todas as ações realizadas em sua conta.
           </Clause>
           <Clause index="2.3.">
-            Em caso de suspeita de uso não autorizado, acesso indevido ou comprometimento das credenciais, o Usuário deve comunicar imediatamente a equipe da Amethys Solutions pelos canais oficiais de suporte.
+            Em caso de suspeita de uso não autorizado, acesso indevido ou comprometimento das credenciais, o Usuário deve comunicar imediatamente a equipe da Bot Solutions pelos canais oficiais de suporte.
           </Clause>
           <Clause index="2.4.">
-            A Amethys Solutions não armazena nem tem acesso às credenciais de login do Discord do Usuário. A autenticação é realizada exclusivamente por meio do protocolo OAuth2 oficial do Discord.
+            A Bot Solutions não armazena nem tem acesso às credenciais de login do Discord do Usuário. A autenticação é realizada exclusivamente por meio do protocolo OAuth2 oficial do Discord.
           </Clause>
           <Clause index="2.5.">
-            O uso de VPNs, proxies ou qualquer ferramenta de mascaramento de endereço IP é expressamente proibido, salvo mediante autorização prévia e por escrito da Amethys Solutions.
+            O uso de VPNs, proxies ou qualquer ferramenta de mascaramento de endereço IP é expressamente proibido, salvo mediante autorização prévia e por escrito da Bot Solutions.
           </Clause>
           <Clause index="2.6.">
-            É vedado o compartilhamento, venda, transferência ou cessão de contas a terceiros sem autorização formal prévia da Amethys Solutions.
+            É vedado o compartilhamento, venda, transferência ou cessão de contas a terceiros sem autorização formal prévia da Bot Solutions.
           </Clause>
           <Clause index="2.7.">
-            A Amethys Solutions reserva-se o direito de recusar, suspender ou encerrar contas a seu exclusivo critério, especialmente em casos de violação destes Termos.
+            A Bot Solutions reserva-se o direito de recusar, suspender ou encerrar contas a seu exclusivo critério, especialmente em casos de violação destes Termos.
           </Clause>
         </Section>
 
@@ -172,7 +172,7 @@ export default function Terms() {
 
         <Section number="4." title="Uso dos Bots e Aplicações">
           <Clause index="4.1.">
-            Os bots e aplicações fornecidos pela Amethys Solutions são licenciados para uso restrito pelo Usuário contratante, de forma não exclusiva, intransferível e para uso exclusivo no(s) servidor(es) Discord indicados no momento da contratação.
+            Os bots e aplicações fornecidos pela Bot Solutions são licenciados para uso restrito pelo Usuário contratante, de forma não exclusiva, intransferível e para uso exclusivo no(s) servidor(es) Discord indicados no momento da contratação.
           </Clause>
           <Clause index="4.2.">
             É expressamente vedado utilizar os bots ou aplicações para quaisquer das seguintes finalidades:
@@ -196,43 +196,43 @@ export default function Terms() {
             Coleta não autorizada de dados pessoais de terceiros por meio dos bots.
           </Clause>
           <Clause index="4.3.">
-            A Amethys Solutions pode suspender ou revogar o acesso ao bot/aplicação em caso de suspeita fundamentada de uso indevido, sem necessidade de aviso prévio, preservado o direito de contraditório em momento posterior.
+            A Bot Solutions pode suspender ou revogar o acesso ao bot/aplicação em caso de suspeita fundamentada de uso indevido, sem necessidade de aviso prévio, preservado o direito de contraditório em momento posterior.
           </Clause>
           <Clause index="4.4.">
-            O Usuário é responsável pela configuração adequada do bot em seu servidor, incluindo a definição de permissões, canais e integrações, de acordo com as boas práticas e as diretrizes disponibilizadas pela Amethys Solutions.
+            O Usuário é responsável pela configuração adequada do bot em seu servidor, incluindo a definição de permissões, canais e integrações, de acordo com as boas práticas e as diretrizes disponibilizadas pela Bot Solutions.
           </Clause>
         </Section>
 
         <Section number="5." title="Disponibilidade, SLA e Limitações">
           <Clause index="5.1.">
-            A Amethys Solutions envidará seus melhores esforços para manter os Serviços disponíveis 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana, de acordo com o plano contratado.
+            A Bot Solutions envidará seus melhores esforços para manter os Serviços disponíveis 24 (vinte e quatro) horas por dia, 7 (sete) dias por semana, de acordo com o plano contratado.
           </Clause>
           <Clause index="5.2.">
             A disponibilidade dos Serviços poderá ser interrompida nas seguintes situações, sem que isso configure descumprimento contratual:
           </Clause>
           <Clause index="5.2.a.">
-            Manutenções programadas, com aviso prévio mínimo de 24 horas pelos canais oficiais da Amethys Solutions, sempre que possível.
+            Manutenções programadas, com aviso prévio mínimo de 24 horas pelos canais oficiais da Bot Solutions, sempre que possível.
           </Clause>
           <Clause index="5.2.b.">
             Falhas técnicas de terceiros, incluindo interrupções na plataforma Discord, provedores de hospedagem ou serviços de infraestrutura.
           </Clause>
           <Clause index="5.2.c.">
-            Eventos de força maior, incluindo desastres naturais, ataques cibernéticos externos, falhas de energia ou quaisquer circunstâncias fora do controle razoável da Amethys Solutions.
+            Eventos de força maior, incluindo desastres naturais, ataques cibernéticos externos, falhas de energia ou quaisquer circunstâncias fora do controle razoável da Bot Solutions.
           </Clause>
           <Clause index="5.3.">
-            A Amethys Solutions não se responsabiliza por perdas de dados gerados por meio dos Serviços, como logs, históricos ou configurações, exceto quando haja previsão contratual específica de backup.
+            A Bot Solutions não se responsabiliza por perdas de dados gerados por meio dos Serviços, como logs, históricos ou configurações, exceto quando haja previsão contratual específica de backup.
           </Clause>
           <Clause index="5.4.">
-            Em nenhuma hipótese a Amethys Solutions será responsável por danos indiretos, lucros cessantes, perda de oportunidade de negócio, danos morais, danos à reputação ou qualquer prejuízo decorrente do uso ou da indisponibilidade dos Serviços.
+            Em nenhuma hipótese a Bot Solutions será responsável por danos indiretos, lucros cessantes, perda de oportunidade de negócio, danos morais, danos à reputação ou qualquer prejuízo decorrente do uso ou da indisponibilidade dos Serviços.
           </Clause>
           <Clause index="5.5.">
-            A responsabilidade total da Amethys Solutions perante o Usuário, em qualquer hipótese, ficará limitada ao valor efetivamente pago pelo Usuário pelos Serviços no mês em que ocorreu o dano.
+            A responsabilidade total da Bot Solutions perante o Usuário, em qualquer hipótese, ficará limitada ao valor efetivamente pago pelo Usuário pelos Serviços no mês em que ocorreu o dano.
           </Clause>
         </Section>
 
         <Section number="6." title="Propriedade Intelectual">
           <Clause index="6.1.">
-            O código-fonte, design, interfaces, funcionalidades, marcas, logotipos, nome comercial e demais elementos intelectuais dos bots e aplicações são de propriedade exclusiva da Amethys Solutions, protegidos pela legislação brasileira e internacional de direitos autorais, marcas e propriedade intelectual.
+            O código-fonte, design, interfaces, funcionalidades, marcas, logotipos, nome comercial e demais elementos intelectuais dos bots e aplicações são de propriedade exclusiva da Bot Solutions, protegidos pela legislação brasileira e internacional de direitos autorais, marcas e propriedade intelectual.
           </Clause>
           <Clause index="6.2.">
             O contrato de prestação de serviços não transfere ao Usuário qualquer direito de propriedade intelectual sobre os Serviços, sendo vedado ao Usuário:
@@ -244,7 +244,7 @@ export default function Terms() {
             Remover ou alterar avisos de propriedade intelectual, marcas d'água ou créditos presentes nos Serviços.
           </Clause>
           <Clause index="6.2.c.">
-            Utilizar o nome, marca ou logotipo da Amethys Solutions sem autorização prévia e expressa.
+            Utilizar o nome, marca ou logotipo da Bot Solutions sem autorização prévia e expressa.
           </Clause>
           <Clause index="6.3.">
             Qualquer violação de propriedade intelectual ensejará a suspensão imediata do acesso aos Serviços, sem prejuízo das medidas legais cabíveis.
@@ -265,28 +265,28 @@ export default function Terms() {
             Reembolsos seguem exclusivamente as regras estabelecidas na Política de Reembolso, disponível em <span className="font-mono text-primary/70 text-[11px]">/terms/legais/reembolso</span>.
           </Clause>
           <Clause index="7.5.">
-            A Amethys Solutions não se responsabiliza por cobranças duplicadas, erros de processamento ou quaisquer falhas imputáveis a plataformas de pagamento de terceiros.
+            A Bot Solutions não se responsabiliza por cobranças duplicadas, erros de processamento ou quaisquer falhas imputáveis a plataformas de pagamento de terceiros.
           </Clause>
         </Section>
 
         <Section number="8." title="Marketing, Comunicações e Feedbacks">
           <Clause index="8.1.">
-            A Amethys Solutions poderá divulgar funcionalidades, benefícios e cases de uso dos Serviços para fins de marketing e comunicação institucional, sem identificar ou expor dados pessoais dos Usuários.
+            A Bot Solutions poderá divulgar funcionalidades, benefícios e cases de uso dos Serviços para fins de marketing e comunicação institucional, sem identificar ou expor dados pessoais dos Usuários.
           </Clause>
           <Clause index="8.2.">
-            Feedbacks, depoimentos e avaliações fornecidos pelo Usuário poderão ser utilizados pela Amethys Solutions para aprimoramento e divulgação dos Serviços, mediante consentimento prévio e expresso do Usuário.
+            Feedbacks, depoimentos e avaliações fornecidos pelo Usuário poderão ser utilizados pela Bot Solutions para aprimoramento e divulgação dos Serviços, mediante consentimento prévio e expresso do Usuário.
           </Clause>
           <Clause index="8.3.">
             O Usuário poderá solicitar, a qualquer momento, a exclusão de seu depoimento ou avaliação, mediante comunicação formal aos canais de suporte.
           </Clause>
           <Clause index="8.4.">
-            A Amethys Solutions poderá enviar comunicados, avisos de manutenção, atualizações de política e notificações operacionais por e-mail ou mensagem direta no Discord. O Usuário não poderá optar por não receber comunicações de natureza operacional essencial.
+            A Bot Solutions poderá enviar comunicados, avisos de manutenção, atualizações de política e notificações operacionais por e-mail ou mensagem direta no Discord. O Usuário não poderá optar por não receber comunicações de natureza operacional essencial.
           </Clause>
         </Section>
 
         <Section number="9." title="Atualizações dos Termos, Planos e Serviços">
           <Clause index="9.1.">
-            A Amethys Solutions reserva-se o direito de revisar, modificar ou atualizar estes Termos a qualquer momento, mediante notificação aos Usuários pelos canais oficiais com antecedência mínima de 7 (sete) dias, salvo em casos de urgência legal ou regulatória.
+            A Bot Solutions reserva-se o direito de revisar, modificar ou atualizar estes Termos a qualquer momento, mediante notificação aos Usuários pelos canais oficiais com antecedência mínima de 7 (sete) dias, salvo em casos de urgência legal ou regulatória.
           </Clause>
           <Clause index="9.2.">
             O uso continuado dos Serviços após a vigência das alterações implica aceitação tácita e integral das novas condições.
@@ -304,7 +304,7 @@ export default function Terms() {
             O Usuário poderá encerrar sua conta e rescindir o contrato a qualquer momento, observando os procedimentos previstos no painel de controle ou mediante contato com o suporte.
           </Clause>
           <Clause index="10.2.">
-            A Amethys Solutions poderá rescindir o contrato ou suspender o acesso do Usuário, com ou sem aviso prévio, nas seguintes hipóteses:
+            A Bot Solutions poderá rescindir o contrato ou suspender o acesso do Usuário, com ou sem aviso prévio, nas seguintes hipóteses:
           </Clause>
           <Clause index="10.2.a.">
             Violação de qualquer cláusula destes Termos ou dos documentos a eles vinculados.
@@ -313,7 +313,7 @@ export default function Terms() {
             Inadimplência superior a 3 (três) dias após a data de vencimento.
           </Clause>
           <Clause index="10.2.c.">
-            Conduta fraudulenta, abusiva ou que cause danos à Amethys Solutions, a outros Usuários ou a terceiros.
+            Conduta fraudulenta, abusiva ou que cause danos à Bot Solutions, a outros Usuários ou a terceiros.
           </Clause>
           <Clause index="10.2.d.">
             Determinação de autoridade judicial, administrativa ou regulatória competente.
@@ -334,7 +334,7 @@ export default function Terms() {
             A omissão ou tolerância de qualquer das partes quanto ao descumprimento de qualquer obrigação não constituirá novação, renúncia ou precedente para infrações futuras.
           </Clause>
           <Clause index="11.4.">
-            Terceiros só poderão utilizar o nome, marca ou logotipo da Amethys Solutions mediante autorização prévia e por escrito.
+            Terceiros só poderão utilizar o nome, marca ou logotipo da Bot Solutions mediante autorização prévia e por escrito.
           </Clause>
           <Clause index="11.5.">
             Em caso de litígio decorrente destes Termos, as partes elegem o Foro da Comarca de Peixoto de Azevedo, Estado de Mato Grosso, Brasil, com renúncia expressa a qualquer outro, por mais privilegiado que seja, para dirimir quaisquer controvérsias.

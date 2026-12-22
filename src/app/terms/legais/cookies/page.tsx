@@ -7,7 +7,7 @@ export default function Cookies() {
     <LegalLayout
       badge="Cookies"
       title="Política de Cookies"
-      subtitle="Descreve como a Amethys Solutions utiliza cookies e tecnologias similares em sua plataforma, bem como as opções de gerenciamento disponíveis ao Usuário."
+      subtitle="Descreve como a Bot Solutions utiliza cookies e tecnologias similares em sua plataforma, bem como as opções de gerenciamento disponíveis ao Usuário."
       updatedAt="04/08/2025"
     >
 
@@ -16,7 +16,7 @@ export default function Cookies() {
           Cookies são pequenos arquivos de texto armazenados no dispositivo do Usuário (computador, smartphone, tablet) quando este acessa uma plataforma web. Eles permitem que a plataforma reconheça o dispositivo do Usuário em visitas subsequentes e armazene preferências e informações de sessão.
         </LegalClause>
         <LegalClause index="1.2.">
-          Além dos cookies tradicionais, a Amethys Solutions pode utilizar tecnologias similares, como web beacons, pixels de rastreamento, armazenamento local (localStorage/sessionStorage) e identificadores de sessão, todas coletivamente referidas nesta Política como "cookies".
+          Além dos cookies tradicionais, a Bot Solutions pode utilizar tecnologias similares, como web beacons, pixels de rastreamento, armazenamento local (localStorage/sessionStorage) e identificadores de sessão, todas coletivamente referidas nesta Política como "cookies".
         </LegalClause>
       </LegalSection>
 
@@ -47,11 +47,11 @@ export default function Cookies() {
             Serviços integrados de terceiros (como plataformas de pagamento ou autenticação via Discord OAuth2) podem definir seus próprios cookies, cujo tratamento é regido pelas respectivas políticas de privacidade desses terceiros.
           </LegalClause>
           <LegalClause index="2.4.b.">
-            A Amethys Solutions não tem controle sobre os cookies de terceiros e recomenda a leitura das políticas de privacidade dessas plataformas.
+            A Bot Solutions não tem controle sobre os cookies de terceiros e recomenda a leitura das políticas de privacidade dessas plataformas.
           </LegalClause>
         </LegalSubSection>
         <LegalNote>
-          A Amethys Solutions não utiliza cookies para fins de publicidade comportamental ou rastreamento entre sites de terceiros.
+          A Bot Solutions não utiliza cookies para fins de publicidade comportamental ou rastreamento entre sites de terceiros.
         </LegalNote>
       </LegalSection>
 
@@ -66,7 +66,7 @@ export default function Cookies() {
 
       <LegalSection number="4." title="Duração dos Cookies">
         <LegalClause index="4.1.">
-          Os cookies utilizados pela Amethys Solutions podem ser classificados quanto à duração em:
+          Os cookies utilizados pela Bot Solutions podem ser classificados quanto à duração em:
         </LegalClause>
         <LegalClause index="4.1.a.">
           <strong>Cookies de sessão:</strong> Temporários, são excluídos automaticamente ao fechar o navegador. Utilizados principalmente para autenticação e segurança.
@@ -75,7 +75,7 @@ export default function Cookies() {
           <strong>Cookies persistentes:</strong> Permanecem no dispositivo por um período determinado, até a data de expiração definida ou até que o Usuário os exclua manualmente. Utilizados para preferências e análise.
         </LegalClause>
         <LegalClause index="4.2.">
-          Os cookies persistentes da Amethys Solutions têm prazo de expiração máximo de 12 (doze) meses, salvo disposição diversa indicada no banner de consentimento.
+          Os cookies persistentes da Bot Solutions têm prazo de expiração máximo de 12 (doze) meses, salvo disposição diversa indicada no banner de consentimento.
         </LegalClause>
       </LegalSection>
 

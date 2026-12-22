@@ -4,6 +4,7 @@ export interface Gift {
   planId: string;
   planName: string;
   months: number;
+  days?: number;
   isUsed: boolean;
   usedBy?: {
     _id: string;
@@ -64,6 +65,7 @@ export interface GiftStatsResponse {
 export interface CreateGiftRequest {
   planId: string;
   months: number;
+  days?: number;
   quantity?: number;
   expiresAt?: string;
   description?: string;
@@ -77,6 +79,7 @@ export interface CreateGiftResponse {
     code: string;
     planName: string;
     months: number;
+  days?: number;
     expiresAt?: string;
   }[];
 }
@@ -91,6 +94,7 @@ export interface RedeemGiftResponse {
     name: string;
     planName: string;
     months: number;
+  days?: number;
     expiresAt: string;
   };
 }

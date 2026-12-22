@@ -21,9 +21,9 @@ const config = {
     themes: {
       dark: {
         colors: {
-          background: "#08090a",
-          primary: "#8a00c4",
-          danger: "#d62b0e",
+          background: "#060708",
+          primary: {DEFAULT: "#54e6be", foreground: "#041812"}, content1: "#101315", content2:"#181c20", focus:"#54e6be",
+          danger: "#ff6879",
         }
       }
     }

@@ -9,7 +9,6 @@ import {
   faTag,
   faStar,
   faCheck,
-  faDiscord,
   faArrowUpRightFromSquare,
   faCopy,
 } from "@fortawesome/free-solid-svg-icons";

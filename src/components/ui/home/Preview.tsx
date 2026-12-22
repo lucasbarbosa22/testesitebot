@@ -415,15 +415,15 @@ export function Preview() {
                 >
                   {/* bot avatar */}
                   <img
-                    src="/logo.png"
+                    src="/brand.svg"
                     className="w-8 h-8 md:w-9 md:h-9 rounded-full flex-shrink-0"
-                    alt="Amethys"
+                    alt="Bot Solutions"
                   />
 
                   <div className="flex-1 min-w-0">
                     {/* bot name */}
                     <div className="text-foreground font-semibold text-xs md:text-sm mb-1.5">
-                      Amethys
+                      Bot Solutions
                       <span className="bg-primary/80 text-white text-[8px] px-1 py-0.5 rounded ml-1.5 align-middle">
                         APP
                       </span>
@@ -451,7 +451,7 @@ export function Preview() {
                         className="relative rounded-md overflow-hidden"
                       >
                         <img
-                          src="/embed.png"
+                          src="/store.svg"
                           className="w-full rounded-md block"
                           alt="embed"
                           draggable={false}
@@ -492,7 +492,7 @@ export function Preview() {
                                 Para ver mais, adquira um plano.
                               </p>
                               <p className="text-foreground/50 text-[10px] mt-1 leading-snug">
-                                Desbloqueie todos os recursos com o Amethys Pro.
+                                Desbloqueie todos os recursos com o Bot Solutions Pro.
                               </p>
                               <div className="mt-2.5 px-2.5 py-1 bg-primary/15 border border-primary/20 rounded-md text-primary text-[10px] font-semibold w-fit cursor-pointer hover:bg-primary/25 transition-colors">
                                 Ver planos →

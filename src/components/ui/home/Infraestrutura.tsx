@@ -1,3 +1,4 @@
+import { Cpu } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faShield, faChevronRight, faStar, faLock, faArrowLeft, faArrowRight, faPlus, faMinus, faLayerGroup, faArrowUp, faCaretUp } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "@heroui/react";
@@ -74,7 +75,7 @@ export function InfraestruturaSection() {
 
                 <div className="flex flex-row gap-4 justify-between">
                     <p className="text-foreground/90 text-sm font-semibold">
-                    <a href="https://starckr.app" target="_blank">
+                    <a href="https://discloud.com" target="_blank">
                         Hospedagem qualificada <FontAwesomeIcon icon={faArrowUp} className="text-foreground/70 text-[12px] rotate-50" />
                     </a>
                     </p>
@@ -139,7 +140,7 @@ export function InfraestruturaSection() {
                                 <circle cx="64" cy="64" r="10" className="text-foreground/20" fill="currentColor" />
                             </svg>
                             <div className="flex flex-col">
-                                <p className="text-foreground/70 text-[10px] uppercase font-[monospace]">Amethys AI</p>
+                                <p className="text-foreground/70 text-[10px] uppercase font-[monospace]">Bot Solutions AI</p>
                                 <p className="text-foreground/70 text-[11px] leading-tight md:max-w-xs">
                                 Tecnologia de processamento de linguagem natural para respostas precisas, automações inteligentes e análise contextual em tempo real.
                                 </p>
@@ -157,7 +158,7 @@ export function InfraestruturaSection() {
                         <div className="border-t border-l border-foreground/10 w-3 h-3" />
                         <div className="border-t border-r border-foreground/10 w-3 h-3" />
                         </div>
-                        <img src="amd-epic.png" className="h-35 w-25 object-cover filter grayscale brightness-60 mx-3" />
+                        <Cpu aria-hidden className="h-35 w-20 mx-3 text-primary/60" strokeWidth={1} />
                         <div className="flex flex-row justify-between">
                         <div className="border-b border-l border-foreground/10 w-3 h-3" />
                         <div className="border-b border-r border-foreground/10 w-3 h-3" />
@@ -175,9 +176,9 @@ export function InfraestruturaSection() {
                         <div className="ml-2 h-[1px] w-full border-b border-foreground/10 self-center" />
                         </div>
                         <div className="flex flex-row gap-2 mt-1">
-                        <img src="amethys.png" className="h-8 w-8 filter grayscale brightness-110" />
+                        <img src="/brand.svg" className="h-8 w-8 filter grayscale brightness-110" />
                         <div className="h-[70%] self-center w-[1px] border-l border-foreground/10" />
-                        <a href="https://starckr.app" target="_blank"><img src="starckr.png" className="h-8 w-8 filter grayscale brightness-60" /></a>
+                        <a href="https://discloud.com" target="_blank"><span className="text-xs font-semibold text-foreground/75">Discloud</span></a>
                         </div>
                     </div>
                     </div>

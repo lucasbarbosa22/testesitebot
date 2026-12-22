@@ -252,7 +252,7 @@ function DiscordPreview({
       <div className="flex items-center gap-2 mb-3">
         <div className="w-8 h-8 rounded-full bg-[#8a00c4]/30 flex items-center justify-center text-xs font-black text-[#c084fc]">A</div>
         <div className="flex items-center gap-1.5">
-          <span className="text-white text-xs font-semibold">Amethys</span>
+          <span className="text-white text-xs font-semibold">Bot Solutions</span>
           <span className="text-[10px] text-white bg-[#5865f2] px-1.5 py-0.5 rounded-sm font-medium">BOT</span>
         </div>
         <span className="ml-auto text-[#4e5058] text-[10px] font-mono">Hoje às 12:00</span>
@@ -269,7 +269,7 @@ function DiscordPreview({
           <div className="pb-2 border-b border-white/8">
             <p className="text-white font-bold text-sm">🔔 Atualização</p>
             <p className="text-[#b5bac1] text-xs mt-0.5">
-              • Nova atualização na Amethys Solutions{description ? ` — ${description}` : ""}
+              • Nova atualização na Bot Solutions{description ? ` — ${description}` : ""}
             </p>
           </div>
 
@@ -613,7 +613,7 @@ function ChangelogEditor({ id, onBack, onCreated }: { id: string | null; onBack:
     webhookUrl: "", coverImageUrl: "",
     accentColorMain: 0xc400c4, accentColorPromo: 0xa61fe3,
     promoText: "", promoButtonLabel: "Adquirir Pro",
-    promoButtonUrl: "https://amethysapp.vercel.app/pricing",
+    promoButtonUrl: "https://testesitebot.vercel.app/pricing",
     emojiNew: "🆕", emojiImproved: "⬆️", emojiFixed: "🔧",
     sentAt: null,
   });
@@ -985,7 +985,7 @@ function ChangelogsList({ onNew, onEdit }: { onNew: () => void; onEdit: (id: str
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold">Changelogs</h2>
-            <p className="text-foreground/38 text-sm mt-0.5">Notas de atualização públicas do Amethys.</p>
+            <p className="text-foreground/38 text-sm mt-0.5">Notas de atualização públicas do Bot Solutions.</p>
           </div>
           <div className="flex items-center gap-2">
             <button onClick={load} className="p-2 rounded-lg border border-foreground/10 hover:bg-foreground/5 text-foreground/45 hover:text-foreground transition-all">

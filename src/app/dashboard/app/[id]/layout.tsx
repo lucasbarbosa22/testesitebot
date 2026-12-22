@@ -2,7 +2,7 @@
 
 import { Sidebar } from "@/components/ui/dashboard/app/sidebar/Sidebar";
 import { Topbar } from "@/components/ui/dashboard/app/Topbar";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import { useAppInfo } from "@/hooks/useApp";
 import NotFound from "@/app/not-found";
@@ -16,7 +16,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { app, loading, refetch } = useAppInfo(id);
   const [overlayVisible, setOverlayVisible] = useState(false);
   const [overlayAction, setOverlayAction] = useState<"start" | "stop" | "restart" | null>(null);
-  const [overlayTimer, setOverlayTimer] = useState<ReturnType<typeof setTimeout> | null>(null);
+  const overlayTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Sincroniza com eventos globais de refetch
   useEffect(() => {
@@ -49,28 +49,28 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         setOverlayAction(act);
         setOverlayVisible(true);
         // Limpa timers anteriores
-        if (overlayTimer) clearTimeout(overlayTimer);
+        if (overlayTimer.current) clearTimeout(overlayTimer.current);
         // Exibe por 5 segundos e então fecha
         const timer = setTimeout(() => {
           setOverlayVisible(false);
           setOverlayAction(null);
           refetch();
         }, 5000);
-        setOverlayTimer(timer);
+        overlayTimer.current = timer;
       }
     };
 
     actionBus.addEventListener("app-action-start", onActionStart);
     return () => {
       actionBus.removeEventListener("app-action-start", onActionStart);
-      if (overlayTimer) clearTimeout(overlayTimer);
+      if (overlayTimer.current) clearTimeout(overlayTimer.current);
     };
-  }, [app?._id, refetch, overlayTimer]);
+  }, [app?._id, refetch]);
 
   if (loading) {
     return (
       <div className="h-screen overflow-hidden flex flex-col items-center justify-center">
-        <img src="/amethys.png" width={80} height={80} className="animate-pulse [animation-duration:3s]" />
+        <img src="/brand.svg" width={80} height={80} className="animate-pulse [animation-duration:3s]" />
         <p className="text-foreground/50 text-sm">Carregando informações</p>
       </div>
     );
@@ -81,11 +81,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden flex-col">
+    <div className="bs-panel flex h-dvh overflow-hidden flex-col">
       <Topbar onOpenSidebar={() => setIsSidebarOpen(true)} />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} app={app} onRefresh={refetch} />
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 min-w-0 overflow-y-auto">
           {children}
         </div>
         <ActionOverlay

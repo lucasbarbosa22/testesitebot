@@ -12,7 +12,7 @@ export function AboutProduct() {
       <div className="flex flex-col gap-2 mt-20">
         <h2 className="text-2xl font-bold">Conheça o nosso produto</h2>
         <p className="text-foreground/70 text-sm leading-relaxed">
-          <span className="font-bold text-foreground/90">Feito para você.</span> Na Amethys,
+          <span className="font-bold text-foreground/90">Feito para você.</span> Na Bot Solutions,
           projetamos o bot mais completo para automatizar de vez a sua loja no Discord.
           Nosso foco é simples: <span className="font-bold text-primary">velocidade, segurança e praticidade</span>.
           <br />
@@ -43,7 +43,7 @@ export function AboutProduct() {
         <div className="w-full md:w-1/2 rounded-2xl overflow-hidden border border-white/5 bg-white/[0.03] shadow-[0_0_40px_-10px_rgba(0,0,0,0.4)]" style={{ aspectRatio: "16/9" }}>
           <iframe
             src="https://www.youtube.com/embed/VNzwiu1MICs?si=aURU5fLo1epbb0ty"
-            title="Amethys — apresentação"
+            title="Bot Solutions — apresentação"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
             className="w-full h-full"

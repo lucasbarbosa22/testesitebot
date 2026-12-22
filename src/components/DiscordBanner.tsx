@@ -29,12 +29,12 @@ export const DiscordBanner = () => {
     >
       <span className="text-sm font-medium mr-4 whitespace-nowrap">Entre no servidor do Discord</span>
       <Button
-        asChild
-        variant="outline"
+        as={NextLink} href="/socials/discord"
+        variant="bordered"
         size="sm"
         className="bg-white text-purple-600 hover:bg-purple-100 shrink-0"
       >
-        <NextLink href="/socials/discord">Entrar</NextLink>
+        Entrar
       </Button>
     </div>
   );

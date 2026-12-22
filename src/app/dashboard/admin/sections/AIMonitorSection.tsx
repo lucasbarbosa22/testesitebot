@@ -38,7 +38,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function fmtRelative(dateStr) {
+type MonitorEvent = { action: string; level: string; appName?: string; timestamp: string; message: string; aiAnalysis?: string; details?: object; appId?: string; raw?: string };
+type AppState = {status:string; waitingToken:boolean; restartCount:number; lastCheck?:string; ramUsage?:{pctStr:number;usedMB:number;totalMB:number}};
+type Monitor = { stats?:Partial<Record<"total"|"errors"|"restarted"|"waitingToken", number>>; recentEvents?:MonitorEvent[]; cycleCount:number; lastCycle?:string; isRunning:boolean; appStates?:Record<string,AppState>; summary?:string; summaryAt?:string };
+function fmtRelative(dateStr:string) {
   if (!dateStr) return "—";
   const ms = Date.now() - new Date(dateStr).getTime();
   const s = Math.floor(ms / 1000);
@@ -50,7 +53,7 @@ function fmtRelative(dateStr) {
   return `${Math.floor(h / 24)}d atrás`;
 }
 
-function fmtDate(dateStr) {
+function fmtDate(dateStr:string) {
   if (!dateStr) return "—";
   return new Date(dateStr).toLocaleString("pt-BR", {
     day: "2-digit", month: "2-digit", year: "numeric",
@@ -58,7 +61,7 @@ function fmtDate(dateStr) {
   });
 }
 
-const ACTION_META = {
+const ACTION_META:Record<string,{label:string;color:"default"|"success"|"warning"|"danger"|"primary";icon:typeof faBrain}> = {
   RESTARTED:       { label: "Reiniciado",          color: "success", icon: faRotate },
   RESTARTED_RAM:   { label: "Reiniciado (RAM)",     color: "warning", icon: faMemory },
   RESTART_FAILED:  { label: "Falha ao reiniciar",   color: "danger",  icon: faTimesCircle },
@@ -75,11 +78,11 @@ const ACTION_META = {
   SUMMARY:         { label: "Resumo CyM",           color: "primary", icon: faBrain },
 };
 
-function getActionMeta(action) {
-  return ACTION_META[action] || { label: action, color: "default", icon: faInfoCircle };
+function getActionMeta(action:string) {
+  return ACTION_META[action as keyof typeof ACTION_META] || { label: action, color: "default" as const, icon: faInfoCircle };
 }
 
-const LEVEL_COLOR = {
+const LEVEL_COLOR:Record<string,string> = {
   INFO:    "text-foreground/80",
   WARN:    "text-warning-500",
   ERROR:   "text-danger-500",
@@ -88,7 +91,7 @@ const LEVEL_COLOR = {
 
 // ─── Stat Card ────────────────────────────────────────────────────────────────
 
-function StatCard({ icon, label, value, accent, sub }) {
+function StatCard({ icon, label, value, accent, sub }: {icon:typeof faBrain; label:string;value:number;accent:string;sub:string}) {
   return (
     <div className={`relative overflow-hidden rounded-xl border ${accent} bg-foreground/[0.02] p-4`}>
       <div className="flex items-start justify-between">
@@ -107,7 +110,7 @@ function StatCard({ icon, label, value, accent, sub }) {
 
 // ─── Event Row ────────────────────────────────────────────────────────────────
 
-function EventRow({ event, onClearToken }) {
+function EventRow({ event, onClearToken }: {event:MonitorEvent;onClearToken:(id:string)=>void}) {
   const [expanded, setExpanded] = useState(false);
   const meta = getActionMeta(event.action);
   const hasDetails = event.aiAnalysis || event.details;
@@ -182,7 +185,7 @@ function EventRow({ event, onClearToken }) {
 
           {event.action === "WAIT_TOKEN" && onClearToken && event.appId && (
             <button
-              onClick={() => onClearToken(event.appId)}
+              onClick={() => onClearToken(event.appId!)}
               className="mt-1 text-[10px] text-success-500 hover:text-success-400 underline"
             >
               Token trocado ✓
@@ -196,7 +199,7 @@ function EventRow({ event, onClearToken }) {
 
 // ─── Resumo CyM ───────────────────────────────────────────────────────────────
 
-function SummaryPanel({ summary, summaryAt, loading }) {
+function SummaryPanel({ summary, summaryAt, loading }: {summary?:string;summaryAt?:string;loading:boolean}) {
   if (loading) {
     return (
       <div className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-5 flex items-center gap-3">
@@ -250,7 +253,7 @@ function CyMChat() {
   ]);
   const [input, setInput]     = useState("");
   const [loading, setLoading] = useState(false);
-  const endRef = useRef(null);
+  const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -344,7 +347,7 @@ function CyMChat() {
 
 // ─── App States Grid ──────────────────────────────────────────────────────────
 
-function AppStatesGrid({ appStates }) {
+function AppStatesGrid({ appStates }: {appStates:Record<string,AppState>}) {
   const entries = Object.entries(appStates || {});
 
   if (entries.length === 0) {
@@ -436,16 +439,16 @@ function AppStatesGrid({ appStates }) {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export function AIMonitorSection() {
-  const [state, setState]         = useState(null);
+  const [state, setState]         = useState<Monitor|null>(null);
   const [loading, setLoading]     = useState(true);
   const [forcing, setForcing]     = useState(false);
   const [activeTab, setActiveTab] = useState("events");
   const [eventFilter, setEventFilter] = useState("");
-  const [logFiles, setLogFiles]   = useState([]);
-  const [selectedLog, setSelectedLog] = useState(null);
-  const [logContent, setLogContent]   = useState([]);
+  const [logFiles, setLogFiles]   = useState<{name:string;size:number;date:string}[]>([]);
+  const [selectedLog, setSelectedLog] = useState<string|null>(null);
+  const [logContent, setLogContent]   = useState<MonitorEvent[]>([]);
   const [logLoading, setLogLoading]   = useState(false);
-  const refreshRef = useRef(null);
+  const refreshRef = useRef<ReturnType<typeof setInterval>|undefined>(undefined);
 
   const load = useCallback(async () => {
     try {
@@ -467,7 +470,7 @@ export function AIMonitorSection() {
     } catch {}
   }, []);
 
-  const loadLogContent = useCallback(async (filename) => {
+  const loadLogContent = useCallback(async (filename:string) => {
     setLogLoading(true);
     setSelectedLog(filename);
     try {
@@ -488,7 +491,7 @@ export function AIMonitorSection() {
     }
   };
 
-  const handleClearToken = async (appId) => {
+  const handleClearToken = async (appId:string) => {
     try {
       await fetch(`/api/admin/ai-monitor/clear-token/${appId}`, { method: "POST" });
       await load();

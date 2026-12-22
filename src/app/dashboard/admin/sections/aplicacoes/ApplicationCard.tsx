@@ -146,20 +146,20 @@ export function ApplicationCard({
                   Transferir Posse
                 </DropdownItem>
 
-                {application.hosting?.appId && (
+                {application.hosting?.appId ? (
                   <DropdownItem
                     key="starckr"
                     startContent={<FontAwesomeIcon icon={faExternalLinkAlt} />}
                     onPress={() =>
                       window.open(
-                        `https://starckr.com/dashboard/app/${application.hosting.appId}`,
+                        `https://discloud.com/dashboard/app/${application.hosting?.appId}`,
                         "_blank"
                       )
                     }
                   >
                     Ver na Discloud
                   </DropdownItem>
-                )}
+                ) : <></>}
 
                 {!application.isBlocked ? (
                   <DropdownItem
@@ -181,7 +181,7 @@ export function ApplicationCard({
                   </DropdownItem>
                 )}
 
-                {application.hosting?.appId && (
+                {application.hosting?.appId ? (
                   <>
                     <DropdownItem
                       key="restart"
@@ -211,7 +211,7 @@ export function ApplicationCard({
                       </DropdownItem>
                     )}
                   </>
-                )}
+                ) : <></>}
 
                 {application.isDeleted ? (
                   <DropdownItem
@@ -285,14 +285,14 @@ export function ApplicationCard({
                   </div>
                 )}
 
-                {application.hosting.appId && (
+                {application.hosting?.appId && (
                   <div className="flex items-center gap-1">
                     <FontAwesomeIcon
                       icon={faServer}
                       className="text-foreground/50"
                     />
-                    <span title={application.hosting.appId}>
-                      {application.hosting.appId.substring(0, 8)}...
+                    <span title={application.hosting?.appId}>
+                      {application.hosting?.appId.substring(0, 8)}...
                     </span>
                   </div>
                 )}

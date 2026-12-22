@@ -490,11 +490,11 @@ export default function CustomizationPage() {
                 <div className="flex items-center gap-3">
                   <div 
                     className="w-12 h-12 rounded-lg border-2 border-foreground/20"
-                    style={{ backgroundColor: colors.primary || "#5c5ef0" }}
+                    style={{ backgroundColor: colors.primary || "#060709" }}
                   />
                   <Input
                     label="Cor Primária"
-                    placeholder="#5c5ef0"
+                    placeholder="#060709"
                     value={colors.primary}
                     onChange={(e) => setColors({ ...colors, primary: e.target.value })}
                     maxLength={7}

@@ -5,7 +5,7 @@ import { Button } from "@heroui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
-export type AdminSection = "usuarios" | "cupons" | "aplicacoes" | "planos" | "pagamentos" | "gifts" | "updates";
+export type AdminSection = "discord" | "usuarios" | "cupons" | "aplicacoes" | "planos" | "pagamentos" | "gifts" | "updates" | "parcerias" | "monitor" | "ai-monitor" | "divulgacao" | "avisos" | "services";
 
 type SectionDef = { id: AdminSection; label: string; icon: any };
 
