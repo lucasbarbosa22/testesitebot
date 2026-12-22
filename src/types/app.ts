@@ -7,6 +7,8 @@ export type AppPlan = {
 };
 
 export type AppHosting = {
+  discordState?: string;
+  lastSeenAt?: string | null;
   utilizedRam: number | null;
   status: string | null;
   startedAt?: string | null;

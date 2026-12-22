@@ -7,7 +7,7 @@ import { formatRemainingDays } from "@/lib/utils/dates";
 import { calculateRemainingAndTotalDays, calculateRemainingProgressPercent } from "@/utils/apps";
 import { Progress } from "@heroui/react";
 import Link from "next/link";
-import { getHostingStatusDisplay } from "@/lib/utils/status";
+import { getBotStatusDisplay } from "@/lib/utils/status";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleExclamation, faExternalLinkAlt } from "@fortawesome/free-solid-svg-icons";
 import { ActionButtons } from "./sidebar/ActionButtons";
@@ -20,10 +20,10 @@ export function BotOverviewSection({ app }: BotOverviewSectionProps) {
     const { remainingDays } = calculateRemainingAndTotalDays(app?.expiresAt || undefined, app?.plan?.months || undefined);
     const utilizedRamMb = typeof app?.hosting?.utilizedRam === "number" ? app.hosting.utilizedRam : 0;
     const ramPercent = Math.max(0, Math.min(100, Math.round((utilizedRamMb / 200) * 100)));
-    const statusDisplay = getHostingStatusDisplay(app?.hosting?.status);
+    const statusDisplay = getBotStatusDisplay(app);
     const normalizedStatus = (app?.hosting?.status || "").toString().trim().toLowerCase();
     const isRunning = ["running", "online", "on", "active"].includes(normalizedStatus);
-    const uptime = isRunning && app?.hosting?.startedAt ? formatSince(app.hosting.startedAt) : "";
+    const uptime = statusDisplay.label === "Online" && isRunning && app?.hosting?.startedAt ? formatSince(app.hosting.startedAt) : "";
     return (
         <div className="flex flex-col bg-foreground/2 border border-foreground/5 rounded-xl p-5 w-full">
             <div className="flex flex-col lg:flex-row lg:justify-between items-center w-full">

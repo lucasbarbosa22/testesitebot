@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { addToast } from "@heroui/react";
 import { useRouter } from "next/navigation";
-import { getHostingStatusDisplay } from "@/lib/utils/status";
+import { getBotStatusDisplay } from "@/lib/utils/status";
 import { DesktopPanel } from "./DesktopPanel";
 import { MobileDrawer } from "./MobileDrawer";
 import { useAppActions } from "@/features/dashboard/hooks/useAppActions";
@@ -24,7 +24,7 @@ export function Sidebar({ isOpen = false, onClose, app, onRefresh }: SidebarProp
   const router = useRouter();
   const { doAction } = useAppActions();
 
-  const statusDisplay = getHostingStatusDisplay(app?.hosting?.status);
+  const statusDisplay = getBotStatusDisplay(app);
   const normalizedStatus = (app?.hosting?.status || "").toString().trim().toLowerCase();
   const isRunning = ["running", "online", "on", "active"].includes(normalizedStatus);
   const isOffline = [

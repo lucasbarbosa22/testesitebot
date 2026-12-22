@@ -40,7 +40,11 @@ export function useAppInfo(id?: string) {
         }
       }
     })();
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void refetch({silent:true});
+    }, 30000);
     return () => {
+      window.clearInterval(timer);
       aborted = true;
     };
   }, [id]);

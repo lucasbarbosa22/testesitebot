@@ -11,7 +11,7 @@ import {
   calculateRemainingAndTotalDays,
   calculateRemainingProgressPercent,
 } from "@/utils/apps";
-import { getHostingStatusDisplay } from "@/lib/utils/status";
+import { getBotStatusDisplay } from "@/lib/utils/status";
 import { formatBrazilianDate, formatRemainingDays } from "@/lib/utils/dates";
 import { CopyIconButton } from "@/components/ui/CopyIconButton";
 
@@ -29,7 +29,7 @@ export function AppCard({ app, onRefresh }: AppCardProps & { onRefresh?: () => v
     app?.expiresAt,
     app?.plan?.months
   );
-  const statusDisplay = getHostingStatusDisplay(app?.hosting?.status);
+  const statusDisplay = getBotStatusDisplay(app);
   const normalizedStatus = (app?.hosting?.status || "").toString().trim().toLowerCase();
   const isRunning = ["running", "online", "on", "active"].includes(normalizedStatus);
   const isOffline = [
