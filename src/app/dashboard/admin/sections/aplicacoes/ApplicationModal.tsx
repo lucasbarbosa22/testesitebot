@@ -17,7 +17,7 @@ import {
   CardBody,
   Chip,
   Divider,
-  Code,
+
 } from "@heroui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -90,6 +90,36 @@ export function ApplicationModal({ application, isOpen, onClose, onAction }: App
   // ── Helpers ──────────────────────────────────────────────────────────────────
 
   const hasAppId = !!application.hosting?.appId;
+
+  const downloadConfig = async () => {
+    const config = application.botConfig;
+    if (!config?.botToken || !config.botID || config.botID !== application.botID) {
+      alert("Configuração ausente ou vinculada a outro bot. Confira o ID da aplicação.");
+      return;
+    }
+    try {
+      const { zipSync, strToU8 } = await import("fflate");
+      const settings = {
+        botID: config.botID,
+        botToken: config.botToken,
+        apiURL: "https://botsolution.discloud.dev",
+        version: config.version || "Stable",
+        syncEmojis: config.syncEmojis ?? true,
+        saveConfig: true,
+        startOnBackup: config.startOnBackup ?? true,
+        bot: { token: "", owner: "", id: "", perms: [], server: "" },
+      };
+      const bytes = zipSync({ "config.json": strToU8(JSON.stringify(settings, null, 2)) });
+      const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], {type:"application/zip"}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "config-" + config.botID + ".zip";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch {
+      alert("Não foi possível gerar o arquivo. Reabra a aplicação e tente novamente.");
+    }
+  };
 
   const handleSave = async () => {
     setLoading(true);
@@ -544,28 +574,23 @@ export function ApplicationModal({ application, isOpen, onClose, onAction }: App
                         )}
                       </div>
 
-                      {application.botConfig && (
-                        <>
-                          <Divider />
-                          <div>
-                            <h5 className="font-medium mb-2">Bot Config</h5>
-                            <div className="space-y-2 text-sm">
-                              <div>
-                                <span className="text-foreground/60">Bot Token: </span>
-                                <Code>{application.botConfig.botToken}</Code>
-                              </div>
-                              <div>
-                                <span className="text-foreground/60">API URL: </span>
-                                <p>{application.botConfig.apiURL}</p>
-                              </div>
-                              <div>
-                                <span className="text-foreground/60">Versão: </span>
-                                <p>{application.botConfig.version}</p>
-                              </div>
-                            </div>
-                          </div>
-                        </>
-                      )}
+                      <Divider />
+                      <div className="space-y-3 text-sm">
+                        <h5 className="font-medium">Conexão com a API</h5>
+                        {application.botConfig?.botToken && application.botConfig.botID === application.botID ? (
+                          <>
+                            <p className="break-all">ID do bot · {application.botID}</p>
+                            <p className="text-foreground/70">
+                              Para corrigir o erro 401, envie este ZIP como atualização direta na Discloud
+                              apenas para esta aplicação. O arquivo contém uma chave privada.
+                              Confira se BOT_ID e BOT_CONFIG_TOKEN na hospedagem correspondem ao arquivo.
+                            </p>
+                            <Button color="primary" variant="flat" onPress={downloadConfig}>Baixar config.json em ZIP</Button>
+                          </>
+                        ) : (
+                          <p className="text-warning">Não há configuração válida para este ID. Verifique o vínculo do bot na API.</p>
+                        )}
+                      </div>
                     </CardBody>
                   </Card>
                 </Tab>

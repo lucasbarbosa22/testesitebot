@@ -708,10 +708,10 @@ export function AplicacoesSection() {
 
   const openDetails = async (app: Application) => {
     try {
-      const res = await fetch(`/api/admin/applications/${app._id}`);
+      const res = await fetch(`/api/admin/applications/${app._id}`, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        setSelectedApp(data.application);
+        setSelectedApp({ ...data.application, botConfig: data.botConfig ?? data.application.botConfig });
         setModalOpen(true);
       }
     } catch {}
