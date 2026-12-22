@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export type PaymentStatus = "pending" | "approved" | "cancelled";
 
@@ -22,7 +22,7 @@ export function usePayment(paymentId: string) {
   const [status, setStatus] = useState<PaymentStatus>("pending");
   const [expiresAt, setExpiresAt] = useState<number>(Date.now() + 10 * 60 * 1000);
   const [now, setNow] = useState<number>(Date.now());
-  const pollRef = useRef<NodeJS.Timeout | null>(null);
+
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
@@ -41,6 +41,7 @@ export function usePayment(paymentId: string) {
 
   const imgSrc = useMemo(() => {
     const s = data?.qr_code_base64 || "";
+    if (!s) return "";
     return s.startsWith("data:") ? s : `data:image/png;base64,${s}`;
   }, [data?.qr_code_base64]);
 
@@ -82,35 +83,36 @@ export function usePayment(paymentId: string) {
     return () => clearInterval(t);
   }, []);
 
-  // Poll payment status every 5s while pending and not expired
+  // Uma consulta por vez. O servidor confirma a aprovação e a expiração.
   useEffect(() => {
-    if (!data?.id) return;
-    if (status !== "pending" || isExpired) {
-      if (pollRef.current) {
-        clearInterval(pollRef.current);
-        pollRef.current = null;
-      }
-      return;
-    }
-    async function pollOnce() {
-      if (!data?.id) return;
+    const id = data?.id;
+    if (!id || status !== "pending") return;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const controller = new AbortController();
+    async function poll() {
       try {
-        const res = await fetch(`/api/payment/${data.id}/status`, {
-          credentials: "include",
-          cache: "no-store",
-          headers: { accept: "application/json" },
+        const res = await fetch("/api/payment/" + id + "/status", {
+          credentials: "include", cache: "no-store", signal: controller.signal,
         });
-        const json = await res.json().catch(() => null);
-        if (json?.status) setStatus(json.status as PaymentStatus);
-        if (json?.expiresAt) setExpiresAt(new Date(json.expiresAt).getTime());
-      } catch {}
+        if (res.status === 401 || res.status === 403 || res.status === 404) {
+          if (!stopped) setLoadError("Entre novamente para consultar este PIX.");
+          return;
+        }
+        if (!res.ok) throw Error();
+        const next: PaymentData = await res.json();
+        if (stopped || next.id !== id) return;
+        setData(next);
+        setStatus(next.status);
+        setExpiresAt(new Date(next.expiresAt).getTime());
+        if (next.status !== "pending") return;
+      } catch {
+        if (stopped) return;
+      }
+      if (!stopped) timer = setTimeout(poll, isExpired ? 15000 : 5000);
     }
-    pollOnce();
-    pollRef.current = setInterval(pollOnce, 5_000);
-    return () => {
-      if (pollRef.current) clearInterval(pollRef.current);
-      pollRef.current = null;
-    };
+    timer = setTimeout(poll, 5000);
+    return () => { stopped = true; clearTimeout(timer); controller.abort(); };
   }, [data?.id, status, isExpired]);
 
   return {

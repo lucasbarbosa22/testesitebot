@@ -49,14 +49,15 @@ export function PurchaseClient({
   const [createError, setCreateError] = useState<string | null>(null);
 
   // ── Addons ────────────────────────────────────────────────────────────────
-  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
-  const [addonExtraTotal, setAddonExtraTotal] = useState(0);
+  const [extras, setExtras] = useState<Record<string,number>>({});
+  const selectedAddons = Object.keys(extras);
+  const addonExtraTotal = Object.values(extras).reduce((sum, value) => sum + value, 0);
 
-  const handleAddonToggle = (addonId: string, extraValue: number, selected: boolean) => {
-    setSelectedAddons((prev) => {
-      const next = selected ? [...prev, addonId] : prev.filter((id) => id !== addonId);
-      // Recalcula total de addons
-      setAddonExtraTotal((t) => selected ? t + extraValue : t - extraValue);
+  const handleAddonToggle = (id: string, value: number, selected: boolean) => {
+    setExtras(prev => {
+      const next = { ...prev };
+      if (selected) next[id] = value;
+      else delete next[id];
       return next;
     });
   };
@@ -129,7 +130,10 @@ export function PurchaseClient({
 
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.id) {
-        throw new Error(data?.error || "Falha ao criar pagamento");
+        if (res.status === 401) throw new Error("Sua sessão expirou. Entre novamente para gerar o PIX.");
+        if (res.status === 429) throw new Error(data?.message || "Aguarde alguns segundos antes de tentar novamente.");
+        if (data?.error === "PIX inválido da Wallet") throw new Error("A Wallet não retornou um PIX utilizável. Confira suas faturas antes de tentar novamente.");
+        throw new Error(data?.message || data?.error || "Falha ao criar pagamento");
       }
 
       clearAffiliateCode();
