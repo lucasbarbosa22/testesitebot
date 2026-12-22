@@ -46,14 +46,25 @@ async function handleProxy(
   // 👇 AGORA a gente espera o params antes de usar
   const { endpoint } = await paramsPromise;
 
-  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+  const backendUrl = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL)?.trim().replace(/\/+$/, "");
   if (!backendUrl) {
-    console.error("NEXT_PUBLIC_BACKEND_URL não definida");
-    return NextResponse.json({ error: "Erro interno" }, { status: 500 });
+    return NextResponse.json(
+      { code: "BACKEND_NOT_CONFIGURED", error: "API não configurada" },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   // Support singular alias: /api/app/... -> backend /apps/...
   let endpointPath = endpoint.join("/");
+  if (endpointPath === "auth/callback") {
+    const state = req.cookies.get("oauth_state")?.value;
+    if (!state || state !== req.nextUrl.searchParams.get("state")) {
+      return NextResponse.json(
+        { error: "Sessão de login inválida ou expirada. Entre novamente." },
+        { status: 400 }
+      );
+    }
+  }
   if (endpointPath === "app") {
     endpointPath = "apps";
   } else if (endpointPath.startsWith("app/")) {
@@ -95,7 +106,7 @@ async function handleProxy(
       redirect: "manual",
     });
 
-    const setCookie = backendResponse.headers.get("set-cookie");
+    const cookies = backendResponse.headers.getSetCookie();
     const location = backendResponse.headers.get("location");
     const isRedirect =
       backendResponse.status >= 300 &&
@@ -107,7 +118,8 @@ async function handleProxy(
         location,
         backendResponse.status
       );
-      if (setCookie) redirectResponse.headers.set("set-cookie", setCookie);
+      for (const cookie of cookies) redirectResponse.headers.append("set-cookie", cookie);
+      if (endpointPath === "auth/callback") redirectResponse.headers.append("set-cookie", "oauth_state=; Max-Age=0; Path=/; HttpOnly");
       return redirectResponse;
     }
 
@@ -133,7 +145,7 @@ async function handleProxy(
       },
     });
 
-    if (setCookie) response.headers.set("set-cookie", setCookie);
+    for (const cookie of cookies) response.headers.append("set-cookie", cookie);
     const contentLength = backendResponse.headers.get("content-length");
     if (contentLength) response.headers.set("content-length", contentLength);
 
